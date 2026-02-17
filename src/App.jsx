@@ -1,11 +1,15 @@
 import React from "react";
+import Nav from "./component/Nav";
 
 const App = () => {
   return (
     <div>
-      <h1 className="text-red-500">App</h1>
+    
+    <Nav /> 
+
     </div>
   );
 };
+
 
 export default App;
