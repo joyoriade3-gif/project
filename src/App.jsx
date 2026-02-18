@@ -1,11 +1,16 @@
 import React from "react";
-import Nav from "./component/Nav";
+import Nav from "./component/Student";
+import Student from "./component/Student";
+import Profile from "./component/Profile";
+import Experience from "./component/Experience";
 
 const App = () => {
   return (
     <div>
     
-    <Nav /> 
+    <Student /> 
+    <Profile />
+    <Experience />
 
     </div>
   );
