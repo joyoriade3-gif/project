@@ -1,26 +1,20 @@
-import React from 'react'
-import NavBar from './components/NavBar'
-import SideBar from './components/SideBar'
-import LandingSection from './components/LandingSection'
+import React from "react";
+import Nav from "./component/Student";
+import Student from "./component/Student";
+import Profile from "./component/Profile";
+import Experience from "./component/Experience";
 
 const App = () => {
-   return (
-    <>
-      <div className="h-screen flex flex-col overflow-hidden">
-        
-        {/* Navbar */}
-        <NavBar/>
+  return (
+    <div>
+    
+    <Student /> 
+    <Profile />
+    <Experience />
 
-        {/* Main Area */}
-        <div className="flex flex-1 overflow-hidden">
-          <SideBar />
-          <div className="flex-1 overflow-hidden">
-            <LandingSection />
-          </div>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
 
-export default App
+
+export default App;
