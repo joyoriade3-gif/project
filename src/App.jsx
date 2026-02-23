@@ -1,20 +1,20 @@
-import React from "react";
-import Nav from "./component/Student";
-import Student from "./component/Student";
-import Profile from "./component/Profile";
-import Experience from "./component/Experience";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LandingPage from "./pages/LandingPage";
+import React from 'react';
+
+
+
 
 const App = () => {
   return (
     <div>
-    
-    <Student /> 
-    <Profile />
-    <Experience />
-
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
 
-
-export default App;
+export default App
