@@ -1,11 +1,7 @@
 import React from "react";
 
 const App = () => {
-  return (
-    <div>
-      <h1 className="text-red-500">App</h1>
-    </div>
-  );
+  return <div></div>;
 };
 
 export default App;
