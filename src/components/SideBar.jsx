@@ -1,60 +1,66 @@
-
+import { Link } from "react-router-dom";
 import React, { useState } from "react";
-import { FaBars } from "react-icons/fa";
-import { IoIosPeople } from "react-icons/io";
-import { MdAdminPanelSettings } from "react-icons/md";
-import { PiStudentBold } from "react-icons/pi";
+import { Menu, LayoutDashboard, Users, Globe } from "lucide-react";
 
-
-const SideBar = () => {
+const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleSidebar = () => setIsOpen(!isOpen);
-
-  const menuItems = [
-    { name: "Admin Dashboard", icon: <MdAdminPanelSettings /> },
-    { name: "Student Dashboard", icon: <PiStudentBold /> }, 
-    { name: "People Dashboard", icon: <IoIosPeople /> },
-  ];
-
   return (
-  <div
-    className={`h-fill bg-blue-900 text-white flex flex-col transition-all duration-300 ${
-      isOpen ? "w-60" : "w-16"
-    }`}
-  >
-    <div className="flex items-center justify-between p-4">
-      {isOpen && <h1 className="text-2xl font-bold">Appclick Dashboard</h1>}
-      <button
-        className="text-white text-2xl focus:outline-none hover:cursor-pointer"
-        onClick={toggleSidebar}
-      >
-        <FaBars />
-      </button>
-    </div>
+    <div
+      className={`h-screen bg-gray-900/90 backdrop-blur-lg text-white flex flex-col justify-between transition-all duration-300 z-30 ${
+        isOpen ? "w-64 px-6" : "w-20 items-center"
+      }`}
+    >
+      {/* Top Section */}
+      <div className="flex flex-col  mt-9 space-y-8">
 
-    <ul className="flex-1 mt-6 flex flex-col gap-8 items-center">
-      {menuItems.map((item, idx) => ( 
-        <li
-          key={idx}
-          className={`flex items-center gap-5 ${
-            isOpen ? "justify-start px-4" : "justify-center"
-          } p-4 hover:bg-blue-700 cursor-pointer transition-colors`}
+        {/* Menu Icon */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="hover:text-blue-400 transition duration-300"
         >
-          <span className="text-xl">{item.icon}</span>
-          {isOpen && <span>{item.name}</span>}
-        </li>
-      ))}
-    </ul>
+          <Menu className="hover:cursor-pointer" size={26}  />
+        </button>
 
-    <div className="p-4 text-center text-gray-300 text-sm">
-      {isOpen ? "© 2026 Appclick ICT" : "© 2026"}
+        {/* Links */}
+        <div className="mt-10 flex flex-col space-y-10">
+          <Link
+            to="/AdminLogin"
+            className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
+          >
+            <LayoutDashboard size={22} />
+            {isOpen && <span>Admin Dashboard</span>}
+          </Link>
+
+          <Link
+            to="/StudentLogin"
+            className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
+          >
+            <Users size={22} />
+            {isOpen && <span>Student Dashboard</span>}
+          </Link>
+
+          <Link
+            to="/PublicDashboard"
+            className="flex items-center gap-4 hover:text-blue-400 transition duration-300"
+          >
+            <Globe size={22} />
+            {isOpen && <span>Public Dashboard</span>}
+          </Link>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="mb-6 text-sm opacity-70">
+        {isOpen && (
+          <div className="border-t border-gray-700 pt-4 text-center">
+            © {new Date().getFullYear()} Appclick
+          </div>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
 }
 
 
-export default SideBar
-
-
+export default Sidebar
