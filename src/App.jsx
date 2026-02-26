@@ -13,10 +13,13 @@ const App = () => {
   return (
       <>
         <Routes>
+          <Route path='/' element={<LandingPage />} />
           <Route path='/login' element={<LoginPage />} />
           <Route path='/register' element={<RegisterationPage />} />
           <Route path="/Forms" element={<StudentHireLogin />} />
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/PublicDashboard" element={<PublicDashboard />} />
+          <Route path="/StudentProfile" element={<StudentProfile />} />
+          <Route path='/register' element={<PublicDashboard />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/PublicDashboard" element={<PublicDashboard />} />
           <Route path="/StudentProfile/:id" element={<StudentProfile />} />

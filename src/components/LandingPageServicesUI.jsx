@@ -7,13 +7,13 @@ const LandingPageServicesUI = () => {
       title: "Web Development:",
       desc: "Our web development service involves the creation and customization of web-based applications, websites, and e-commerce platforms. We develop solutions that meet your business needs while delivering an optimal user experience.",
       className: "md:col-span-7 bg-blue-900/40 text-white",
-      bgImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=500"
+      bgImage: "https://static.vecteezy.com/system/resources/thumbnails/070/678/158/small/concept-of-web-development-with-connecting-icons-and-hand-touching-screen-on-dark-background-photo.jpeg"
     },
     {
       title: "Web Design:",
       desc: "Our web design service focuses on creating visually appealing and user-friendly interfaces for websites and web-based applications. We prioritize the user experience and ensure that the design elements align with your brand's identity and values.",
       className: "md:col-span-5 bg-purple-400/50 text-white",
-      bgImage: "https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=500"
+      bgImage: "https://www.shutterstock.com/image-photo/uxui-development-along-web-design-260nw-2607129503.jpg"
     },
     {
       title: "Mobile App Development:",
@@ -25,7 +25,7 @@ const LandingPageServicesUI = () => {
       title: "Mobile App Design:",
       desc: "Our mobile app design service focuses on creating visually appealing and user-friendly interfaces for mobile applications. Our team places emphasis on delivering user-centric design that reflects your brand identity and values to enhance user experience.",
       className: "md:col-span-7 bg-green-50/60 text-slate-800",
-      bgImage: "https://images.unsplash.com/photo-1541462608141-ad7741d4ee6c?auto=format&fit=crop&q=80&w=500"
+      bgImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3kk8pfaxcfCiHYKtzzyi45Wfon2SYDI0dPw&s"
     },
     {
       title: "Database Development:",
@@ -102,7 +102,7 @@ const LandingPageServicesUI = () => {
             <h3 className="text-xl font-bold mb-4 text-white drop-shadow-md">
               {service.title}
             </h3>
-            <p className="text-sm leading-relaxed text-white/90 font-medium drop-shadow-sm">
+            <p className="text-sm leading-relaxed text-white font-medium drop-shadow-sm">
               {service.desc}
             </p>
           </div>
