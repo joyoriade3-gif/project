@@ -63,11 +63,6 @@ export const users = [
     id: "aisha-bello",
     name: "Aisha Bello",
     role: "Frontend Developer",
-    location: "Lagos, Nigeria",
-    experience: [
-      "3 years building React & Node.js applications",
-      "Worked on e-commerce and fintech projects"
-    ],
     avatar: "https://randomuser.me/api/portraits/women/2.jpg",
     bio: [
     { label: "Professional Summary", value: "Creative frontend developer building modern responsive interfaces." },
