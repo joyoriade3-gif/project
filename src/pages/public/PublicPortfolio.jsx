@@ -1,110 +1,4 @@
-// import React from 'react';
-// import { useParams, useNavigate } from 'react-router-dom';
-// import { useDatabase } from '../../context/DatabaseContext';
-// import { ArrowLeft, Mail, ShieldCheck, UserX } from 'lucide-react';
-// import Card from '../../components/shared/Card';
-// import SkillBadge from '../../components/shared/SkillBadge';
-// import PerformanceBadge from '../../components/shared/PerformanceBadge';
-// import EmptyState from '../../components/shared/EmptyState';
 
-// export default function PublicPortfolio() {
-//   const { courseKey, id } = useParams();
-//   const navigate = useNavigate();
-//   const { db } = useDatabase();
-
-//   const course = db.courses[courseKey];
-//   const student = course?.students.find(s => s.id === id);
-
-//   // Security & Validation Check
-//   if (!student || student.finalPerformanceScore === null) {
-//     return (
-//       <div className="p-8 max-w-3xl mx-auto pt-20 min-h-screen">
-//         <EmptyState
-//           icon={UserX}
-//           title="Profile Unavailable"
-//           message="This candidate profile does not exist or has not yet completed the final assessment phase."
-//           actionButton={<button onClick={() => navigate('/talent')} className="bg-indigo-600 px-6 py-2.5 rounded-xl text-white font-bold hover:bg-indigo-500 transition">Back to Talent Pool</button>}
-//         />
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-8 min-h-screen">
-//       <button onClick={() => navigate('/talent')} className="text-slate-400 hover:text-white flex items-center gap-2 transition font-medium">
-//         <ArrowLeft className="w-4 h-4"/> Back to Talent Pool
-//       </button>
-
-//       <div className="grid lg:grid-cols-3 gap-8">
-//         {/* Left Column: Identity & Contact */}
-//         <div className="lg:col-span-1 space-y-6">
-//           <Card className="p-8 flex flex-col items-center text-center">
-//             <img src={student.avatar} alt={student.name} className="w-40 h-40 rounded-full border-4 border-slate-700 object-cover mb-6 shadow-2xl"/>
-//             <h1 className="text-3xl font-black text-white mb-2">{student.name}</h1>
-//             <p className="text-indigo-400 font-bold mb-6">{course.name}</p>
-
-//             <button className="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-white text-slate-900 font-bold py-3.5 px-6 rounded-xl transition shadow-lg active:scale-[0.98]">
-//               <Mail className="w-5 h-5" /> Contact Candidate
-//             </button>
-
-//             <div className="w-full pt-6 mt-6 border-t border-slate-800/50 space-y-3 text-left">
-//               <div>
-//                 <p className="text-xs text-slate-500 uppercase font-bold tracking-wider mb-1">Verified Academy ID</p>
-//                 <div className="flex items-center gap-2 text-white font-mono bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
-//                   <ShieldCheck className="w-4 h-4 text-emerald-500" />
-//                   {student.academyId}
-//                 </div>
-//               </div>
-//             </div>
-//           </Card>
-//         </div>
-
-//         {/* Right Column: Details & Verified Scores */}
-//         <div className="lg:col-span-2 space-y-6">
-//           <Card className="p-8">
-//             <h2 className="text-xl font-bold text-white mb-4 border-b border-slate-800/50 pb-2">Professional Summary</h2>
-//             <p className="text-slate-300 leading-relaxed text-lg mb-8">
-//               {student.bio}
-//             </p>
-
-//             <h2 className="text-xl font-bold text-white mb-4 border-b border-slate-800/50 pb-2">Technical Proficiency</h2>
-//             <div className="flex flex-wrap gap-3 mb-8">
-//               {student.skills.map(skill => <SkillBadge key={skill} skill={skill} />)}
-//             </div>
-//           </Card>
-
-//           <Card className="p-8 border-indigo-500/20 bg-indigo-500/5 relative overflow-hidden">
-//             {/* Background flair */}
-//             <div className="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-//             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-slate-800/50 pb-6 relative z-10">
-//               <div>
-//                 <h2 className="text-2xl font-bold text-white">Academy Assessment</h2>
-//                 <p className="text-slate-400 mt-1">Officially verified grading breakdown.</p>
-//               </div>
-//               <PerformanceBadge score={student.finalPerformanceScore} />
-//             </div>
-
-//             <div className="grid sm:grid-cols-3 gap-4 relative z-10">
-//               <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-800">
-//                 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Exam (40%)</p>
-//                 <p className="text-2xl font-black text-white">{student.examScore}<span className="text-slate-500 text-lg">/100</span></p>
-//               </div>
-//               <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-800">
-//                 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Projects (30%)</p>
-//                 <p className="text-2xl font-black text-white">{student.assignmentScore}<span className="text-slate-500 text-lg">/100</span></p>
-//               </div>
-//               <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-800">
-//                 <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Soft Skills (30%)</p>
-//                 <p className="text-2xl font-black text-white">{student.behaviorScore}<span className="text-slate-500 text-lg">/100</span></p>
-//               </div>
-//             </div>
-//           </Card>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -157,10 +51,10 @@ export default function PublicPortfolio() {
         <div className="lg:col-span-1 mt-16 lg:mt-24"> 
           <Card className="px-6 pb-8 pt-0 flex flex-col items-center text-center relative h-fit">
             
-            {/* 🎨 Dribbble-style Rotated Background Shape */}
+            {/* Background Shape */}
             <div className="absolute -top-12 w-48 h-48 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-[2rem] rotate-6 opacity-70 blur-[1px]"></div>
 
-            {/* 💥 "Break the Box" Avatar */}
+            {/*  "Break the Box" Avatar */}
             <div 
               className="relative group cursor-pointer -mt-16 mb-6 shadow-2xl z-10 w-48 h-48"
               onClick={() => setIsModalOpen(true)}
@@ -178,7 +72,7 @@ export default function PublicPortfolio() {
             <h1 className="text-3xl font-black text-white mb-1 z-10">{student.name}</h1>
             <p className="text-indigo-400 font-bold mb-6 z-10">{course.name}</p>
 
-            {/* 🌟 Quick Facts Section */}
+            {/*  Quick Facts Section */}
             <div className="flex flex-col items-center gap-3 mt-2 w-full z-10">
               
               {/* Active Status Badge */}
@@ -238,7 +132,8 @@ export default function PublicPortfolio() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" /> Top Talent Profile
             </div>
-            {/* 🌟 FIXED: Removed block elements, reduced font size to make it compact but bold 🌟 */}
+            
+            
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight uppercase tracking-tight">
               Crafting <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Innovative</span> Solutions
             </h1>

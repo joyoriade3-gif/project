@@ -7,7 +7,7 @@ export default function PublicLayout() {
     <div className="min-h-screen bg-[#0f172a] text-white selection:bg-indigo-500/30">
       <PublicNavbar />
       <main>
-        {/* The child pages (Brochure, Cohort List, Portfolio) will render here */}
+       
         <Outlet />
       </main>
     </div>

@@ -1,86 +1,3 @@
-// import React, { useState } from 'react';
-// import { useParams, useNavigate, Link } from 'react-router-dom';
-// import { useDatabase } from '../../context/DatabaseContext';
-// import { ArrowLeft, Search, Database } from 'lucide-react';
-
-// import Card from '../../components/shared/Card';
-// import SkillBadge from '../../components/shared/SkillBadge';
-// import PerformanceBadge from '../../components/shared/PerformanceBadge';
-// import EmptyState from '../../components/shared/EmptyState';
-
-// export default function AdminCourseDatabase() {
-//   const { courseKey } = useParams();
-//   const navigate = useNavigate();
-//   const { db } = useDatabase();
-//   const course = db.courses[courseKey];
-//   const [searchQuery, setSearchQuery] = useState("");
-
-//   if (!course) return <div className="p-8 text-white">Course not found.</div>;
-
-//   const filteredStudents = course.students.filter(student => {
-//     const query = searchQuery.toLowerCase();
-//     return student.name.toLowerCase().includes(query) ||
-//            student.skills.some(skill => skill.toLowerCase().includes(query)) ||
-//            student.bio.toLowerCase().includes(query);
-//   });
-
-//   return (
-//     <div className="p-8 max-w-6xl mx-auto space-y-8">
-
-//       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-//         <div>
-//           <h1 className="text-3xl font-bold text-white mb-2">{course.name} Cohort</h1>
-//         </div>
-//         <div className="relative w-full md:w-96">
-//           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500" />
-//           <input
-//             type="text"
-//             placeholder="AI Job Match (Search skills, bio...)"
-//             value={searchQuery}
-//             onChange={(e) => setSearchQuery(e.target.value)}
-//             className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl pl-10 pr-4 py-3 outline-none focus:border-indigo-500 transition shadow-inner"
-//           />
-//         </div>
-//       </div>
-
-//       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-//         {filteredStudents.map(student => (
-//           <Link to={`/admin/student/${courseKey}/${student.id}`} key={student.id}>
-//             <Card className="hover:border-indigo-500/50 transition-colors h-full flex flex-col cursor-pointer group relative">
-
-//               {student.isNew && (
-//                 <div className="absolute -top-2 -right-2 w-4 h-4 bg-rose-500 rounded-full animate-pulse border-2 border-[#1e293b]"></div>
-//               )}
-
-//               <div className="flex justify-between items-start mb-4">
-//                 <div className="flex items-center gap-3">
-//                   {/* 🌟 NEW: Avatar display for the Admin */}
-//                   <img src={student.avatar} alt="avatar" className="w-12 h-12 rounded-full border-2 border-slate-700 object-cover" />
-//                   <div>
-//                     <h3 className="text-lg font-bold text-white group-hover:text-indigo-400 transition">{student.name}</h3>
-//                     <p className="text-xs text-slate-500 font-mono mt-1">ID: {student.academyId}</p>
-//                   </div>
-//                 </div>
-//                 <PerformanceBadge score={student.finalPerformanceScore} />
-//               </div>
-
-//               <p className="text-sm text-slate-400 line-clamp-2 mb-4 flex-grow">{student.bio}</p>
-
-//               <div className="flex flex-wrap gap-2 mt-auto">
-//                 {student.skills.slice(0, 3).map(skill => <SkillBadge key={skill} skill={skill} />)}
-//               </div>
-//             </Card>
-//           </Link>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
-//
-
-//
-
 import React, { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useDatabase } from "../../context/DatabaseContext";
@@ -119,7 +36,7 @@ export default function AdminCourseDatabase() {
     );
   }
 
-  // 🌟 UPGRADED: AI Job Match Logic + Strict Performance Sorting
+  // AI Job Match Logic + Strict Performance Sorting
   const filteredStudents = course.students
     .filter((student) => {
       const query = searchQuery.toLowerCase().trim();
@@ -175,7 +92,7 @@ export default function AdminCourseDatabase() {
       return false;
     })
     .sort((a, b) => {
-      // 🌟 STRICT SORT LOGIC: Highest score first, lowest score last
+      // STRICT SORT LOGIC: Highest score first, lowest score last
       // (We use || 0 just so the unrated students stay at the bottom when the search bar is empty)
       const scoreA = a.finalPerformanceScore || 0;
       const scoreB = b.finalPerformanceScore || 0;

@@ -3,8 +3,8 @@ import { FaReact, FaNodeJs, FaPython, FaDatabase, FaFigma, FaHtml5, FaDocker, Fa
 
 export default function SkillBadge({ skill }) {
   const s = skill.toLowerCase();
-  let Icon = FaDatabase; // Default icon
-  let color = "text-slate-400"; // Default color
+  let Icon = FaDatabase; 
+  let color = "text-slate-400"; 
 
   if (s.includes('react')) { Icon = FaReact; color = "text-cyan-400"; }
   else if (s.includes('node')) { Icon = FaNodeJs; color = "text-green-500"; }

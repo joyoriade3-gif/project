@@ -1,33 +1,24 @@
-// export const mockStudents = [
-//   { id: '1', name: 'Alex Rivera', skills: ['React', 'Node.js', 'MongoDB', 'Express', 'TypeScript'], yearsOfExperience: 3, stackType: 'MERN', projectsCompleted: 12 },
-//   { id: '2', name: 'Sarah Chen', skills: ['Vue.js', 'Python', 'Django', 'PostgreSQL'], yearsOfExperience: 1.5, stackType: 'Fullstack', projectsCompleted: 5 },
-//   { id: '3', name: 'Michael Johnson', skills: ['React', 'Node.js', 'AWS', 'Docker', 'GraphQL'], yearsOfExperience: 4, stackType: 'Fullstack', projectsCompleted: 20 },
-//   { id: '4', name: 'Emily Davis', skills: ['Angular', 'Java', 'Spring Boot', 'MySQL'], yearsOfExperience: 2, stackType: 'MEAN', projectsCompleted: 8 },
-//   { id: '5', name: 'David Kim', skills: ['React', 'Ruby on Rails', 'PostgreSQL', 'Redis'], yearsOfExperience: 5, stackType: 'Fullstack', projectsCompleted: 15 },
-//   { id: '6', name: 'Jessica Smith', skills: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS'], yearsOfExperience: 1, stackType: 'MERN', projectsCompleted: 4 },
-//   { id: '7', name: 'Daniel Lee', skills: ['Svelte', 'Go', 'PostgreSQL', 'Kubernetes'], yearsOfExperience: 3.5, stackType: 'Fullstack', projectsCompleted: 11 },
-//   { id: '8', name: 'Sophia Martinez', skills: ['React', 'Firebase', 'Next.js', 'Tailwind CSS'], yearsOfExperience: 2.5, stackType: 'Frontend-Heavy Fullstack', projectsCompleted: 9 },
-//   { id: '9', name: 'James Wilson', skills: ['PHP', 'Laravel', 'Vue.js', 'MySQL'], yearsOfExperience: 6, stackType: 'Fullstack', projectsCompleted: 30 },
-//   { id: '10', name: 'Olivia Brown', skills: ['React', 'Node.js', 'Express', 'MongoDB', 'AWS'], yearsOfExperience: 4, stackType: 'MERN', projectsCompleted: 18 },
-//   { id: '11', name: 'William Taylor', skills: ['Python', 'Flask', 'React', 'SQLite'], yearsOfExperience: 1, stackType: 'Fullstack', projectsCompleted: 3 },
-//   { id: '12', name: 'Chloe Anderson', skills: ['Next.js', 'Prisma', 'PostgreSQL', 'TypeScript'], yearsOfExperience: 2, stackType: 'Modern Fullstack', projectsCompleted: 7 },
-//   { id: '13', name: 'Ethan Thomas', skills: ['React', 'Django', 'PostgreSQL', 'Docker'], yearsOfExperience: 3, stackType: 'Fullstack', projectsCompleted: 14 },
-//   { id: '14', name: 'Mia Jackson', skills: ['Angular', 'Node.js', 'MongoDB', 'Express'], yearsOfExperience: 2.5, stackType: 'MEAN', projectsCompleted: 8 },
-//   { id: '15', name: 'Alexander White', skills: ['React', 'C#', '.NET Core', 'SQL Server'], yearsOfExperience: 5, stackType: 'Enterprise Fullstack', projectsCompleted: 22 },
-//   { id: '16', name: 'Isabella Harris', skills: ['Vue.js', 'Node.js', 'MongoDB', 'Express'], yearsOfExperience: 2, stackType: 'MEVN', projectsCompleted: 6 },
-//   { id: '17', name: 'Jacob Martin', skills: ['React', 'GraphQL', 'Apollo', 'Node.js'], yearsOfExperience: 3.5, stackType: 'Fullstack', projectsCompleted: 13 },
-//   { id: '18', name: 'Ava Thompson', skills: ['HTML', 'CSS', 'JavaScript', 'PHP'], yearsOfExperience: 0.5, stackType: 'Beginner Fullstack', projectsCompleted: 2 },
-//   { id: '19', name: 'Noah Garcia', skills: ['React', 'Node.js', 'MongoDB', 'WebSockets', 'Redis'], yearsOfExperience: 4.5, stackType: 'MERN', projectsCompleted: 17 },
-//   { id: '20', name: 'Emma Robinson', skills: ['React', 'NestJS', 'PostgreSQL', 'TypeScript', 'AWS'], yearsOfExperience: 3, stackType: 'Fullstack', projectsCompleted: 10 },
-// ];
 
 export const initialDatabase = {
-
   validAcademyIds: [
+
     "FULL-2001", "FULL-2002", "FULL-2003", "FULL-2004", "FULL-2005", 
     "FULL-2006", "FULL-2007", "FULL-2008", "FULL-2009", "FULL-2010", 
     "FULL-2011", "FULL-2012", "FULL-2013", "FULL-2014", "FULL-2015", 
-    "DATA-1001", "TEST-1234", "ACAD-1234"
+    "DATA-1001", "TEST-1234", "ACAD-1234",
+
+    
+
+    "FULL-2016", 
+    "FULL-2017",
+    "FULL-2018",
+    "DATA-1002",
+    "DATA-1003",
+    "UXUI-1001",
+    "UXUI-1002",
+    "BACK-1001",
+    "BACK-1002",
+    "FEND-1001"
   ],
   courses: {
     fullstack: {
