@@ -1,5 +1,10 @@
-//import { BrowserRouter as Router, Routes, Route, } from 'react-router-dom';
-import React from "react";
+import React from 'react';
+import {Routes, Route} from 'react-router-dom';
+import LandingPage from './pages/LandingPage';
+import Dashboard from "./pages/Dashboard";
+import RegisterationPage from './pages/RegisterationPage';
+
+
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { DatabaseProvider } from "./context/DatabaseContext";
@@ -23,63 +28,12 @@ import PublicPortfolio from "./pages/public/PublicPortfolio";
 
 const App = () => {
   return (
-    <div>
-      <BrowserRouter>
+      <>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path='/' element={<LandingPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
-
-        <DatabaseProvider>
-          <Routes>
-            <Route element={<PublicLayout />}>
-              <Route path="/public" element={<PublicBrochure />} />
-              <Route
-                path="/public/cohort/:courseKey"
-                element={<PublicCohortList />}
-              />
-              <Route
-                path="/public/student/:courseKey/:id"
-                element={<PublicPortfolio />}
-              />
-            </Route>
-
-            <Route path="/student" element={<StudentLogin />} />
-            <Route element={<StudentLayout />}>
-              <Route
-                path="/student/:courseKey/:id"
-                element={<StudentDashboard />}
-              />
-            </Route>
-
-            <Route path="/admin" element={<AdminLogin />} />
-            <Route element={<AdminLayout />}>
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
-              <Route
-                path="/admin/database/:courseKey"
-                element={<AdminCourseDatabase />}
-              />
-              <Route
-                path="/admin/student/:courseKey/:id"
-                element={<AdminStudentProfile />}
-              />
-            </Route>
-
-            <Route
-              path="*"
-              element={
-                <div>
-                  <h1>404</h1>
-                  <p>System Sector Not Found</p>
-                  <button onClick={() => (window.location.href = "/")}>
-                    Return to Gateway
-                  </button>
-                </div>
-              }
-            />
-          </Routes>
-        </DatabaseProvider>
-      </BrowserRouter>
-    </div>
+      </>
   );
 };
 
