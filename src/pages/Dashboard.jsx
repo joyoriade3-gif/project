@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Settings, BookOpen, Users } from "lucide-react";
+import { Settings, BookOpen, Users, BrainCircuit } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 
 const videos = ["/first.mp4", "/second.mp4"];
@@ -53,13 +53,9 @@ const Dashboard = () => {
     {/* Logo + Text */}
     <div className="flex items-center gap-4">
   {/* Cropped Logo */}
-  <div className="h-10 md:h-12 w-10 md:w-8 overflow-hidden rounded">
-    <img
-      src="https://appclick.ng/portal/uploads/school_content/admin_logo/1692202493-89741823864dcf5fd4617b!appclick-academy-logo-best-tech-training-center-in-ibadan-lagos-nigeria%20(1).png"
-      alt="Company Logo"
-      className="h-full w-full object-cover object-left"
-    />
-  </div>
+      <div className="h-12 w-12 md:h-14 md:w-14 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-md border border-gray-200">
+        <BrainCircuit className="h-3/4 w-3/4 text-blue-600" />
+      </div>
 
       {/* Company Name and Tagline */}
       <div className="flex flex-col leading-tight">

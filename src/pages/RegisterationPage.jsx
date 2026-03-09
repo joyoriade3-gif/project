@@ -49,7 +49,7 @@ const SignupPage = () => {
     localStorage.setItem("currentUser", JSON.stringify(newUser));
 
     setError("");
-    navigate("/dashboard"); // Redirect after signup
+    navigate("/dashboard");
   };
 
   return (

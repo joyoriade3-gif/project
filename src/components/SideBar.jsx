@@ -52,6 +52,7 @@ const Sidebar = () => {
 
       {/* Footer */}
       <div className="mb-6 text-sm opacity-70">
+        {/* latest date */}
         {isOpen && (
           <div className="border-t border-gray-700 pt-4 text-center">
             &copy; {new Date().getFullYear()} Appclick

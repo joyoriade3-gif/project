@@ -1,49 +1,77 @@
 import React from "react";
+import { CheckCircle2, Rocket, Users } from "lucide-react"; 
 
 const LandingPageAboutUs = () => {
   return (
-    <section className="relative bg-[#cfd6e6] overflow-hidden py-24">
+    <section className="relative bg-white py-20 lg:py-32 overflow-hidden">
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50" />
+      <div className="relative max-w-7xl mx-auto px-6">
+        <div className="flex flex-col lg:flex-row items-center gap-16">
+           <div className="w-full lg:w-1/2">
+            <div className="relative">
+              <div className="relative z-10 overflow-hidden rounded-2xl shadow-2xl border-8 border-white">
+                <img
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=80"
+                  alt="Students collaborating"
+                  className="w-full h-auto hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div className="absolute -bottom-10 -left-6 md:left-10 z-20 bg-[#1f2b6c] text-white p-6 rounded-xl shadow-xl max-w-60">
+                <div className="flex items-center gap-4 mb-2">
+                  <div className="bg-blue-500/20 p-2 rounded-lg">
+                    <Rocket className="text-blue-400" size={24} />
+                  </div>
+                  <span className="font-bold text-lg">Live Tracking</span>
+                </div>
+                <p className="text-sm text-blue-100 leading-relaxed">
+                  Real-time updates on student projects, from first line of code to final deployment.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="w-full lg:w-1/2 space-y-8">
+            <div className="space-y-4">
+              <span className="text-blue-600 font-bold tracking-[0.2em] uppercase text-sm">
+                About Our Platform
+              </span>
+              <h2 className="text-4xl md:text-5xl font-extrabold text-[#1f2b6c] leading-tight">
+                More Than a Course, <br />
+                <span className="text-blue-600">A Career Showcase.</span>
+              </h2>
+            </div>
+            <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
+              <p>
+                We realized that the tech industry doesn't just hire resumes; they hire **results**. That’s why we built this platform to bridge the gap between learning and employment.
+              </p>
+              
+              <p className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600 italic">
+                "Our mission is to provide a transparent window into the growth of our students, allowing mentors and recruiters to see their journey in real-time."
+              </p>
 
-      {/* Background Soft Circles */}
-      <div className="absolute w-150 h-150 bg-white/30 rounded-full blur-3xl -top-40 -right-40" />
-      <div className="absolute w-125 h-125 bg-white/20 rounded-full blur-3xl -bottom-40 -left-32" />
-      <div className="absolute w-75 h-75 bg-white/20 rounded-full blur-3xl top-1/3 left-1/4" />
+              <ul className="space-y-4">
+                {[
+                  "Verified project history for every student",
+                  "Cross-disciplinary talent: Web, Design, and Marketing",
+                  "Real-world milestones and skill validation"
+                ].map((item, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <CheckCircle2 className="text-green-500 mt-1 shrink-0" size={20} />
+                    <span className="text-gray-800 font-medium">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-16">
-
-        {/* Title */}
-        <h2 className="text-center text-3xl md:text-4xl font-semibold text-[#1f2b6c] mb-20">
-          About Us
-        </h2>
-
-        {/* Content */}
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-
-          {/* Illustration */}
-          <div className="flex justify-center">
-            <img
-              src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JvdXAlMjBvZiUyMHBlb3BsZXxlbnwwfHwwfHx8MA%3D%3D"
-              alt="About Illustration"
-              className="w-full max-w-md"
-            />
+            <div className="pt-4">
+              <a 
+                href="/Dashboard" 
+                className="inline-block bg-[#1f2b6c] text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-colors"
+              >
+                See How It Works
+              </a>
+            </div>
           </div>
 
-          {/* Text */}
-          <div className="text-[#1f2b6c] space-y-8 text-[15px] md:text-base leading-relaxed max-w-xl">
-            <p>
-              We specialise in web development and can help bring your digital
-              vision to life. Our team is well-equipped to create custom websites,
-              mobile applications, and digital products from inception to
-              deployment.
-            </p>
-
-            <p>
-              However the expertise extends beyond coding to include UX/UI design,
-              testing, and optimization to ensure that your product is
-              user-friendly and fully functional. Trust us to transform your
-              ideas into a successful online presence.
-            </p>
-          </div>
         </div>
       </div>
     </section>
