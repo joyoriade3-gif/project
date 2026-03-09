@@ -1,1 +1,7 @@
 @import "tailwindcss";
+@tailwind utilities;
+
+/* Add this to make the dark theme background cover the whole screen */
+body {
+  @apply bg-[#0f172a] text-slate-200;
+}
