@@ -10,9 +10,8 @@ export default function PublicBrochure() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 pb-32">
-      {/* Hero Section */}
       <div className="relative pt-32 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-150 h-150 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 font-medium mb-8">
           <Sparkles className="w-4 h-4" /> Exclusive Talent Pool
@@ -20,7 +19,7 @@ export default function PublicBrochure() {
 
         <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight mb-6 leading-tight max-w-4xl">
           Hire Verified{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+          <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-cyan-400">
             Tech Professionals
           </span>
         </h1>
@@ -32,7 +31,6 @@ export default function PublicBrochure() {
         </p>
       </div>
 
-      {/* Cohort Selection Grid */}
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="flex items-center gap-3 mb-8">
           <FolderOpen className="w-6 h-6 text-indigo-400" />
@@ -41,7 +39,6 @@ export default function PublicBrochure() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {Object.entries(db.courses).map(([courseKey, course]) => {
-            // ONLY graduated students for public display
             const graduatedCount = course.students.filter(
               (s) => s.finalPerformanceScore !== null,
             ).length;

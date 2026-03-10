@@ -6,7 +6,6 @@ import Card from '../../components/shared/Card';
 import SkillBadge from '../../components/shared/SkillBadge';
 import PerformanceBadge from '../../components/shared/PerformanceBadge';
 
-// Helper to ensure URLs are clickable
 const formatUrl = (url) => {
   if (!url) return '';
   return url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
@@ -20,7 +19,6 @@ export default function AdminStudentProfile() {
   const course = db.courses[courseKey];
   const student = course?.students.find(s => s.id === id);
 
-  // Added new states for the button animation
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
@@ -44,15 +42,13 @@ export default function AdminStudentProfile() {
 
   const handleSaveScores = (e) => {
     e.preventDefault();
-    setIsSaving(true); // Trigger "Processing..." state
+    setIsSaving(true); 
 
-    // 600ms artificial delay to make it feel secure
     setTimeout(() => {
       updateScores(courseKey, student.id, scores);
       setIsSaving(false);
-      setIsSaved(true); // Trigger the green "Saved!" state
+      setIsSaved(true);
 
-      // Reset the button back to normal after 3 seconds
       setTimeout(() => {
         setIsSaved(false);
       }, 3000);
@@ -66,12 +62,9 @@ export default function AdminStudentProfile() {
       </button>
 
       <div className="grid lg:grid-cols-3 gap-8">
-        
-        {/* Left Column: Profile & Info */}
         <div className="lg:col-span-1 space-y-6">
           
           <Card className="p-6 flex flex-col items-center text-center">
-            {/* FIXED: Added object-top to the profile image below */}
             <img src={student.avatar} alt={student.name} className="w-32 h-32 rounded-full border-4 border-slate-700 object-cover object-top mb-4 shadow-xl"/>
             <h2 className="text-2xl font-bold text-white mb-1">{student.name}</h2>
             <p className="text-indigo-400 font-medium mb-4 text-sm">{course.name}</p>
@@ -88,7 +81,6 @@ export default function AdminStudentProfile() {
             </div>
           </Card>
 
-          {/* NEW: Contact & Socials Card */}
           <Card className="p-6">
             <h3 className="text-lg font-bold text-white mb-4 border-b border-slate-800/50 pb-2">Contact Details</h3>
             <div className="space-y-4">
@@ -123,7 +115,6 @@ export default function AdminStudentProfile() {
           </Card>
         </div>
 
-        {/* Right Column: Grading */}
         <div className="lg:col-span-2 space-y-6">
           <Card className="p-6 md:p-8 border-indigo-500/20 shadow-xl shadow-indigo-500/5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-slate-800/50 pb-6">
@@ -155,12 +146,10 @@ export default function AdminStudentProfile() {
 
               {student.finalPerformanceScore === null && (
                 <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                  <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                   <p className="text-sm text-amber-200">This student's score is Pending. Saving these scores will publish their final grade.</p>
                 </div>
               )}
-
-              {/* The new dynamic Save Button */}
               <button 
                 type="submit" 
                 disabled={isSaving}

@@ -127,6 +127,12 @@ export const initialDatabase = {
           isNew: true 
         }
       ]
-    }
+    },
+    Cybersecurity: { name: "CyberSecurity", students: [] },
+    MobileAppEngineering: { name: "MobileAppEngineering", students: [] },
+    PythonPrgramming: { name: "PythonProgramming", students: [] },
+    JavaProgramming: { name: "JavaProgramming", students: [] },
+    DataScience: { name: "PythonProgramming", students: [] },
+    WebDesign: { name: "JavaProgramming", students: [] },
   }
 };

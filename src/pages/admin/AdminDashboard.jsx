@@ -18,13 +18,11 @@ import PerformanceBadge from "../../components/shared/PerformanceBadge";
 export default function AdminDashboard() {
   const { db } = useDatabase();
   const navigate = useNavigate();
-  
-  // NEW STATE: 'recent' (default) or 'pending'
+
   const [viewMode, setViewMode] = useState("recent"); 
   const [searchQuery, setSearchQuery] = useState("");
   const listRef = useRef(null);
 
-  // RESET DATABASE FUNCTION
   const handleResetDatabase = () => {
     if (
       window.confirm(
@@ -36,7 +34,6 @@ export default function AdminDashboard() {
     }
   };
 
-  // Calculate Hub Stats across all courses
   let totalStudents = 0;
   let pendingReviews = 0;
   let newRegistrations = 0;
@@ -59,8 +56,7 @@ export default function AdminDashboard() {
     });
   });
 
-  // --- FILTERING & SORTING LOGIC ---
-  let sortedStudents = [...allStudents].reverse(); // Reverse to get newest first
+  let sortedStudents = [...allStudents].reverse(); 
   let displayedStudents = [];
 
   if (searchQuery) {
@@ -75,23 +71,19 @@ export default function AdminDashboard() {
       return matchName || matchId || matchCourse || matchSkills;
     });
   } else if (viewMode === "pending") {
-    // Bring pending to the top!
     const pending = sortedStudents.filter(s => s.isPending);
     const graded = sortedStudents.filter(s => !s.isPending);
     displayedStudents = [...pending, ...graded];
   } else {
-    // Default view: just show recent registrations (limit to 15 to keep it clean)
     displayedStudents = sortedStudents.slice(0, 15);
   }
 
-  // SCROLL FUNCTION
   const scrollDown = () => {
     setTimeout(() => {
       listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 100);
   };
 
-  // CLICK HANDLERS FOR THE CARDS
   const handlePendingClick = () => {
     setViewMode("pending");
     setSearchQuery("");
@@ -136,7 +128,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
-      {/* HEADER & ACTIONS */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
@@ -163,10 +154,7 @@ export default function AdminDashboard() {
           </button>
         </div>
       </div>
-
-      {/* STATS GRID - NOW 3 COLUMNS */}
       <div className="grid md:grid-cols-3 gap-6">
-        {/* BOX 1: Total Students (Not clickable) */}
         <Card className="p-6 border-indigo-500/20 bg-indigo-500/5">
           <div className="flex items-center gap-4">
             <div className="p-4 bg-indigo-500/20 rounded-xl text-indigo-400">
@@ -182,8 +170,6 @@ export default function AdminDashboard() {
             </div>
           </div>
         </Card>
-
-        {/* BOX 2: Pending Assessments (Clickable) */}
         <Card
           onClick={handlePendingClick}
           className={`p-6 cursor-pointer transition-all ${
@@ -206,8 +192,6 @@ export default function AdminDashboard() {
             </div>
           </div>
         </Card>
-
-        {/* BOX 3: Recent Registrations (Clickable) */}
         <Card
           onClick={handleRecentClick}
           className={`p-6 cursor-pointer transition-all ${
@@ -231,8 +215,6 @@ export default function AdminDashboard() {
           </div>
         </Card>
       </div>
-
-      {/* MANAGE COHORTS */}
       <div>
         <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
           <FolderOpen className="w-5 h-5 text-indigo-400" /> Manage Cohorts
@@ -257,8 +239,6 @@ export default function AdminDashboard() {
           ))}
         </div>
       </div>
-
-      {/* ACTIVITY LIST */}
       <div ref={listRef} className="scroll-mt-6">
         <Card className={`p-6 transition-colors ${viewMode === "pending" ? "border-rose-500/30" : "border-emerald-500/30"}`}>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -283,7 +263,6 @@ export default function AdminDashboard() {
               />
             </div>
           </div>
-
           <div className="divide-y divide-slate-800/50">
             {displayedStudents.map((student) => (
               <div
@@ -335,8 +314,6 @@ export default function AdminDashboard() {
                 </div>
               </div>
             ))}
-            
-            {/* HERE IS YOUR UPDATED EMPTY STATE MESSAGE */}
             {displayedStudents.length === 0 && (
               <div className="text-center py-8 text-slate-500 text-sm">
                 {viewMode === "pending" 

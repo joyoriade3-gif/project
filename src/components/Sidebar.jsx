@@ -54,7 +54,7 @@ const Sidebar = () => {
         {isOpen && (
           <div className="border-t border-gray-700 pt-4 text-center">
             © {new Date().getFullYear()} Appclick
-          </div>
+          </div> 
         )}
       </div>
     </div>
