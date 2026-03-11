@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { CheckCircle2, Rocket, Users } from "lucide-react"; 
+import AOS from "aos";
+import 'aos/dist/aos.css'; 
 
 const LandingPageAboutUs = () => {
+
+  useEffect(() => {
+    AOS.init();
+  }, [])
   return (
-    <section className="relative bg-white py-20 lg:py-32 overflow-hidden">
+    <section data-aos="zoom-in" data-aos-duration="1000" className="relative bg-white py-20 lg:py-32 overflow-hidden">
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50" />
       <div className="relative max-w-7xl mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center gap-16">

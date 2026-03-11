@@ -1,4 +1,5 @@
 import React from 'react'
+import CountUp from 'react-countup';
 import { Link } from 'react-router-dom';
 
 const LandingPageHero = () => {
@@ -31,7 +32,7 @@ const LandingPageHero = () => {
       <div className="w-full max-w-5xl border-t border-slate-800/60 mb-12"></div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-8 w-full max-w-4xl">
           <div className="flex flex-col items-center">
-            <span className="text-4xl font-bold text-[#1f2b6c] mb-1">10K+</span>
+            <CountUp end={10000} duration={5} className="text-4xl font-bold text-[#1f2b6c] mb-1"></CountUp>
             <span className="text-slate-500 text-sm font-medium tracking-wide">Happy Clients</span>
           </div>
           <div className="flex flex-col items-center">
