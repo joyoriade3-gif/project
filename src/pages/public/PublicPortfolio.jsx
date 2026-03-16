@@ -1,5 +1,3 @@
-
-
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDatabase } from '../../context/DatabaseContext';
@@ -9,7 +7,6 @@ import SkillBadge from '../../components/shared/SkillBadge';
 import PerformanceBadge from '../../components/shared/PerformanceBadge';
 import EmptyState from '../../components/shared/EmptyState';
 
-// Helper to ensure URLs are clickable
 const formatUrl = (url) => {
   if (!url) return '';
   return url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
@@ -24,7 +21,6 @@ export default function PublicPortfolio() {
   const course = db.courses[courseKey];
   const student = course?.students.find(s => s.id === id);
 
-  // Security Check
   if (!student || student.finalPerformanceScore === null) {
     return (
       <div className="p-8 max-w-3xl mx-auto pt-20 min-h-screen">
@@ -40,21 +36,17 @@ export default function PublicPortfolio() {
 
   return (
     <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-8 min-h-screen">
-      {/* Back button */}
       <button onClick={() => navigate(`/public/cohort/${courseKey}`)} className="text-slate-400 hover:text-white flex items-center gap-2 transition font-medium">
         <ArrowLeft className="w-4 h-4"/> Back to {course.name} Cohort
       </button>
 
       <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
         
-        {/* LEFT COLUMN: Avatar & Quick Facts */}
         <div className="lg:col-span-1 mt-16 lg:mt-24"> 
           <Card className="px-6 pb-8 pt-0 flex flex-col items-center text-center relative h-fit">
             
-            {/* Background Shape */}
-            <div className="absolute -top-12 w-48 h-48 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-[2rem] rotate-6 opacity-70 blur-[1px]"></div>
+            <div className="absolute -top-12 w-48 h-48 bg-linear-to-br from-indigo-500 to-purple-600 rounded-4xl rotate-6 opacity-70 blur-[1px]"></div>
 
-            {/*  "Break the Box" Avatar */}
             <div 
               className="relative group cursor-pointer -mt-16 mb-6 shadow-2xl z-10 w-48 h-48"
               onClick={() => setIsModalOpen(true)}
@@ -72,10 +64,7 @@ export default function PublicPortfolio() {
             <h1 className="text-3xl font-black text-white mb-1 z-10">{student.name}</h1>
             <p className="text-indigo-400 font-bold mb-6 z-10">{course.name}</p>
 
-            {/*  Quick Facts Section */}
             <div className="flex flex-col items-center gap-3 mt-2 w-full z-10">
-              
-              {/* Active Status Badge */}
               <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full w-full justify-center shadow-inner">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -85,15 +74,11 @@ export default function PublicPortfolio() {
                   Available to Hire
                 </span>
               </div>
-
-              {/* Experience Badge */}
               <div className="flex items-center justify-center gap-2 text-slate-300 text-sm w-full bg-slate-800/50 py-2.5 rounded-xl border border-slate-700/50">
                 <Briefcase className="w-4 h-4 text-indigo-400" />
                 <span className="font-medium">{student.yearsOfExperience || "2"} Years Experience</span>
               </div>
             </div>
-
-            {/* Bottom Actions */}
             <div className="w-full mt-6 pt-6 border-t border-slate-800/50 flex flex-col gap-6 text-left z-10">
               <a 
                 href={`mailto:${student.email}?subject=Interview Request: ${student.name} via TalentOS`}
@@ -112,11 +97,7 @@ export default function PublicPortfolio() {
             </div>
           </Card>
         </div>
-
-        {/* RIGHT COLUMN: Hero & Details */}
         <div className="lg:col-span-2 space-y-5 lg:mt-4">
-          
-          {/* 1. Academy Assessment (MOVED TO TOP) */}
           <Card className="p-6 border-indigo-500/20 bg-indigo-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -126,8 +107,6 @@ export default function PublicPortfolio() {
             </div>
             <PerformanceBadge score={student.finalPerformanceScore} />
           </Card>
-
-          {/* 2. Compact Hero Title */}
           <div className="pl-1 lg:pr-4 pt-1 pb-1">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" /> Top Talent Profile
@@ -135,11 +114,9 @@ export default function PublicPortfolio() {
             
             
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight uppercase tracking-tight">
-              Crafting <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Innovative</span> Solutions
+              Crafting <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-purple-400">Innovative</span> Solutions
             </h1>
           </div>
-
-          {/* 3. Professional Summary & Skills */}
           <Card className="p-6 bg-slate-900/60 border-slate-800/60 shadow-xl">
             <h2 className="text-lg font-bold text-white mb-3 border-b border-slate-800/50 pb-2">Professional Summary</h2>
             <p className="text-slate-300 leading-relaxed text-base mb-6">
@@ -161,7 +138,6 @@ export default function PublicPortfolio() {
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 
-                {/* WhatsApp */}
                 <a href={`https://wa.me/${student.phone?.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3 hover:border-emerald-500/50 hover:bg-slate-800/80 transition group shadow-md">
                   <div className="bg-emerald-500/10 p-2 rounded-lg group-hover:bg-emerald-500/20 transition group-hover:scale-110"><Phone className="w-4 h-4 text-emerald-500" /></div>
                   <div className="overflow-hidden">
@@ -170,7 +146,6 @@ export default function PublicPortfolio() {
                   </div>
                 </a>
 
-                {/* LinkedIn */}
                 {student.socialHandles?.linkedin && (
                   <a href={formatUrl(student.socialHandles.linkedin)} target="_blank" rel="noopener noreferrer" className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3 hover:border-blue-500/50 hover:bg-slate-800/80 transition group shadow-md">
                     <div className="bg-blue-500/10 p-2 rounded-lg group-hover:bg-blue-500/20 transition group-hover:scale-110"><Linkedin className="w-4 h-4 text-blue-500" /></div>
@@ -181,7 +156,6 @@ export default function PublicPortfolio() {
                   </a>
                 )}
 
-                {/* Twitter */}
                 {student.socialHandles?.twitter && (
                   <a href={formatUrl(student.socialHandles.twitter)} target="_blank" rel="noopener noreferrer" className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex items-center gap-3 hover:border-sky-500/50 hover:bg-slate-800/80 transition group shadow-md">
                     <div className="bg-sky-500/10 p-2 rounded-lg group-hover:bg-sky-500/20 transition group-hover:scale-110"><Twitter className="w-4 h-4 text-sky-400" /></div>
@@ -197,8 +171,7 @@ export default function PublicPortfolio() {
           </Card>
         </div>
       </div>
-
-      {/* Fullscreen Image Modal */}
+      
       {isModalOpen && (
         <div 
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"

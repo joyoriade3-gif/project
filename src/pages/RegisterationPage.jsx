@@ -32,10 +32,8 @@ const SignupPage = () => {
       return;
     }
 
-    // Load existing users
     const storedUsers = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check if email exists
     const emailExists = storedUsers.some((user) => user.email === email);
     if (emailExists) {
       setError("This email is already registered.");
@@ -44,7 +42,6 @@ const SignupPage = () => {
 
     const newUser = { name, email, password };
 
-    // Save to localStorage
     localStorage.setItem("users", JSON.stringify([...storedUsers, newUser]));
     localStorage.setItem("currentUser", JSON.stringify(newUser));
 

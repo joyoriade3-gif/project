@@ -2,13 +2,8 @@ import React from 'react';
 import {Routes, Route} from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import Dashboard from "./pages/Dashboard";
-import RegisterationPage from './pages/RegisterationPage';
 
-
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { DatabaseProvider } from "./context/DatabaseContext";
-import LandingPage from "./pages/LandingPage";
 
 import AdminLayout from "./components/layout/AdminLayout";
 import PublicLayout from "./components/layout/PublicLayout";
@@ -33,8 +28,45 @@ const App = () => {
           <Route path='/' element={<LandingPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
+        <DatabaseProvider>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route path="/public" element={<PublicBrochure />} />
+              <Route
+                path="/public/cohort/:courseKey"
+                element={<PublicCohortList />}
+              />
+              <Route
+                path="/public/student/:courseKey/:id"
+                element={<PublicPortfolio />}
+              />
+            </Route>
+
+            <Route path="/student" element={<StudentLogin />} />
+            <Route element={<StudentLayout />}>
+              <Route
+                path="/student/:courseKey/:id"
+                element={<StudentDashboard />}
+              />
+            </Route>
+
+            <Route path="/admin" element={<AdminLogin />} />
+            <Route element={<AdminLayout />}>
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route
+                path="/admin/database/:courseKey"
+                element={<AdminCourseDatabase />}
+              />
+              <Route
+                path="/admin/student/:courseKey/:id"
+                element={<AdminStudentProfile />}
+              />
+            </Route>
+          </Routes>
+        </DatabaseProvider>
       </>
   );
 };
 
 export default App;
+

@@ -8,7 +8,6 @@ export default function AdminSidebar() {
   const { db } = useDatabase();
   const [showNotifications, setShowNotifications] = useState(false);
 
-  // Calculate new students across all courses
   const pendingStudents = [];
   Object.entries(db.courses).forEach(([courseKey, course]) => {
     course.students.forEach(student => {
@@ -27,15 +26,13 @@ export default function AdminSidebar() {
 
   return (
     <aside className="w-64 min-h-screen bg-[#1e293b] border-r border-slate-800 p-6 hidden md:flex flex-col fixed top-0 left-0 z-50">
-      
-      {/* HEADER & NOTIFICATION BELL */}
+    
       <div className="flex items-center justify-between mb-10 relative">
         <div className="flex items-center gap-2 text-white">
           <ShieldCheck className="w-7 h-7 text-indigo-500" />
           <span className="text-lg font-extrabold tracking-tight">Admin Portal</span>
         </div>
 
-        {/* The Notification Coupon/Badge */}
         <div className="relative">
           <button 
             onClick={() => setShowNotifications(!showNotifications)}
@@ -52,7 +49,6 @@ export default function AdminSidebar() {
             )}
           </button>
 
-          {/* Notification Dropdown */}
           {showNotifications && (
             <div className="absolute top-full left-0 mt-3 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50">
               <div className="bg-slate-800 px-4 py-3 border-b border-slate-700 flex justify-between items-center">
@@ -86,7 +82,6 @@ export default function AdminSidebar() {
       </div>
 
       <nav className="flex-1 space-y-2">
-        {/* 🌟 UPDATED: Now points to /admin/dashboard */}
         <NavLink to="/admin/dashboard" end className={navLinkClass}>
           <LayoutDashboard className="w-5 h-5" />
           Command Center
@@ -98,7 +93,6 @@ export default function AdminSidebar() {
       </nav>
 
       <div className="mt-auto border-t border-slate-800 pt-6">
-        {/* 🌟 UPDATED: Now points to /admin to logout */}
         <button
           onClick={() => navigate('/admin')}
           className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-rose-400 font-medium hover:text-rose-300 hover:bg-rose-500/10 transition-all active:scale-95"

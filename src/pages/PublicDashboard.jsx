@@ -1,10 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { users } from "../users"; // fixed import
+import { users } from "../users"; 
 
 const PublicDashboard = () => {
   const UserProfileCard = ({ user }) => (
-    <Link to={`/StudentProfile/${user.id}`}> {/* link matches route now */}
+    <Link to={`/StudentProfile/${user.id}`}>
       <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-xl p-6 flex flex-col space-y-6 hover:border-blue-500 transition-all cursor-pointer">
         <div className="flex items-start gap-4">
           <img

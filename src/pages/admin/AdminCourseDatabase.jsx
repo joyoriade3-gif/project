@@ -36,18 +36,13 @@ export default function AdminCourseDatabase() {
     );
   }
 
-  // AI Job Match Logic + Strict Performance Sorting
   const filteredStudents = course.students
     .filter((student) => {
       const query = searchQuery.toLowerCase().trim();
 
-      // If the search bar is empty, show everyone (so the Admin can still see pending students to grade them)
       if (!query) return true;
 
-      // 🚫 EXCLUDE UNGRADED STUDENTS: If they don't have a score, don't show them in search results!
       if (student.finalPerformanceScore === null) return false;
-
-      // 1. EXACT MATCH
       const exactMatch =
         student.name.toLowerCase().includes(query) ||
         student.bio.toLowerCase().includes(query) ||
@@ -55,7 +50,6 @@ export default function AdminCourseDatabase() {
 
       if (exactMatch) return true;
 
-      // 2. AI NLP SIMULATION
       const stopWords = [
         "the",
         "student",
@@ -92,8 +86,6 @@ export default function AdminCourseDatabase() {
       return false;
     })
     .sort((a, b) => {
-      // STRICT SORT LOGIC: Highest score first, lowest score last
-      // (We use || 0 just so the unrated students stay at the bottom when the search bar is empty)
       const scoreA = a.finalPerformanceScore || 0;
       const scoreB = b.finalPerformanceScore || 0;
 
@@ -102,7 +94,6 @@ export default function AdminCourseDatabase() {
 
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
-      {/* Header & Search */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
           <button
@@ -131,7 +122,6 @@ export default function AdminCourseDatabase() {
         </div>
       </div>
 
-      {/* Results Grid or Empty State */}
       {filteredStudents.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredStudents.map((student) => (
@@ -141,14 +131,12 @@ export default function AdminCourseDatabase() {
               className="block h-full outline-none focus:ring-2 focus:ring-indigo-500 rounded-2xl"
             >
               <Card className="p-6 hover:border-indigo-500/50 transition-all h-full flex flex-col cursor-pointer group relative bg-slate-900/80 hover:bg-slate-800/80">
-                {/* Notification Pulse for Pending Reviews */}
                 {student.isNew && (
                   <div className="absolute -top-2 -right-2 w-4 h-4 bg-rose-500 rounded-full animate-pulse border-2 border-[#1e293b] shadow-[0_0_10px_rgba(244,63,94,0.5)] z-10"></div>
                 )}
 
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
-                    {/* FIXED: Added object-top here! */}
                     <img
                       src={student.avatar}
                       alt="avatar"
@@ -169,7 +157,7 @@ export default function AdminCourseDatabase() {
                   <PerformanceBadge score={student.finalPerformanceScore} />
                 </div>
 
-                <p className="text-sm text-slate-400 line-clamp-2 mb-6 flex-grow leading-relaxed italic">
+                <p className="text-sm text-slate-400 line-clamp-2 mb-6 grow leading-relaxed italic">
                   "{student.bio}"
                 </p>
 

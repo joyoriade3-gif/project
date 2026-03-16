@@ -48,7 +48,7 @@ export default function PublicCohortList() {
           <div className="text-center md:text-left">
             <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-2">
               Hire from{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-emerald-400">
                 {course.name}
               </span>
             </h1>
@@ -106,16 +106,14 @@ export default function PublicCohortList() {
                   {/* NEW FLEX HEADER: Avatar + Name/ID */}
                   <div className="flex items-center -mt-8 mb-5 relative z-20 gap-5">
                     {/* Avatar Group */}
-                    <div className="relative flex-shrink-0">
-                      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl rotate-6 opacity-70 group-hover:rotate-12 transition-transform duration-300 z-10 shadow-lg blur-[1px]"></div>
+                    <div className="relative shrink-0">
+                      <div className="absolute inset-0 bg-linear-to-br from-indigo-500 to-purple-600 rounded-2xl rotate-6 opacity-70 group-hover:rotate-12 transition-transform duration-300 z-10 shadow-lg blur-[1px]"></div>
                       <img
                         src={student.avatar}
                         alt={student.name}
                         className="w-24 h-24 rounded-2xl border-4 border-slate-900 object-cover object-center relative z-20 group-hover:-translate-y-1 group-hover:scale-[1.02] transition-transform duration-300 bg-slate-800 shadow-2xl"
                       />
                     </div>
-
-                    {/* Name and ID Group */}
                     <div className="flex flex-col pt-8">
                       <h3 className="text-xl font-bold text-white leading-tight group-hover:text-indigo-400 transition-colors">
                         {student.name}
@@ -126,15 +124,13 @@ export default function PublicCohortList() {
                     </div>
                   </div>
 
-                  {/* 🌟 SCORE BOX: Now sitting exactly where the name used to be */}
                   <div className="mb-4 relative z-10">
                     <PerformanceBadge score={student.finalPerformanceScore} />
                   </div>
 
-                  {/* BIO */}
-                  <p className="text-sm text-slate-400 line-clamp-2 mb-6 flex-grow leading-relaxed italic relative z-10">
+                  <p className="text-sm text-slate-400 line-clamp-2 mb-6 grow leading-relaxed italic relative z-10">
                     "{student.bio}"
-                  </p>
+                   </p>
 
                   {/* SKILLS */}
                   <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-800/50 relative z-10">
