@@ -1,13 +1,55 @@
-import React from "react";
+
+import React, { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDatabase } from "../../context/DatabaseContext";
-import { Sparkles, ArrowRight, FolderOpen, ShieldCheck } from "lucide-react";
+import { ArrowRight, Trophy, Users } from "lucide-react";
 import Card from "../../components/shared/Card";
 import LandingPageFooter from "../../components/LandingPageFooter";
 
 export default function PublicBrochure() {
   const navigate = useNavigate();
   const { db } = useDatabase();
+
+  // 💡 NEW: Extract a global pool of unique courses and rank interns within them
+  const courseCategories = useMemo(() => {
+    if (!db.companies) return [];
+
+    const courseMap = {};
+
+    // 1. Loop through all companies to find verified interns
+    Object.values(db.companies).forEach((company) => {
+      const verifiedInterns = company.interns?.filter(
+        (i) => i.finalPerformanceScore !== null
+      ) || [];
+
+      // 2. Group them by their course/track
+      verifiedInterns.forEach((intern) => {
+        const courseName = intern.course || intern.role || "Uncategorized";
+
+        if (!courseMap[courseName]) {
+          courseMap[courseName] = {
+            courseName,
+            interns: [],
+          };
+        }
+
+        // Attach the company name so we know where they trained!
+        courseMap[courseName].interns.push({
+          ...intern,
+          companyName: company.companyName,
+        });
+      });
+    });
+
+    // 3. Sort interns within each category by score (Descending) and sort categories by size
+    return Object.values(courseMap)
+      .map((category) => {
+        category.interns.sort((a, b) => b.finalPerformanceScore - a.finalPerformanceScore);
+        return category;
+      })
+      .sort((a, b) => b.interns.length - a.interns.length); // Largest courses first
+
+  }, [db.companies]);
 
   return (
     <>

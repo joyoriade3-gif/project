@@ -46,7 +46,7 @@ const Dashboard = () => {
                 <BrainCircuit className="w-6 h-6 text-indigo-400" />
               </div>
               <span className="text-xl md:text-2xl font-extrabold tracking-tight">
-                TalentOS
+                TrackMyStack
               </span>
             </div>
             <div className="text-right">
@@ -59,7 +59,7 @@ const Dashboard = () => {
         <div className="flex flex-col items-center justify-center min-h-screen px-4">
 
           <h1 className="text-3xl md:text-4xl font-semibold text-center">
-            Welcome to TalentOS
+            Welcome to TrackMyStack
           </h1>
 
           <p className="opacity-80 mt-2 text-center">
@@ -76,7 +76,7 @@ const Dashboard = () => {
               </div>
             </Link>
 
-            <Link to="/student">
+            <Link to="/intern">
               <div className="bg-white/10 backdrop-blur-md rounded-xl p-8 flex flex-col items-center hover:bg-white/20 transition duration-300">
                 <BookOpen size={40} className="mb-4 text-blue-400" />
                 <p className="font-medium">STUDENT PORTAL</p>
@@ -91,13 +91,6 @@ const Dashboard = () => {
            </Link>
 
           </div>
-
-          <Link to="">
-            <button className="mt-10 bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-md transition">
-              EXPLORE FURTHER
-            </button>
-          </Link>
-
         </div>
       </div>
     </div>
