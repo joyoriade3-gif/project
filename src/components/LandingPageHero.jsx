@@ -5,7 +5,7 @@ import { Typewriter } from "react-simple-typewriter";
 
 const LandingPageHero = () => {
   return (
-    <section
+    <section id="home"
       style={{
         background: "#020408",
         minHeight: "100vh",

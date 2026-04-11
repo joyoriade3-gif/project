@@ -90,8 +90,9 @@ const LandingPageNavbar = () => {
 
         {/* Desktop Nav Links */}
         <ul className="hidden md:flex items-center gap-10 list-none m-0 p-0">
-          <li className="nav-link">Home</li>
-
+          <Link to="home" smooth={true} duration={500}>
+            <li className="nav-link">Home</li>
+          </Link>
           <Link to="about" smooth={true} duration={500}>
             {" "}
             <li className="nav-link">About</li>
